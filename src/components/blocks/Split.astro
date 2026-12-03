@@ -1,13 +1,13 @@
 ---
-// side: 'left' | 'right' = where the media sits. Media slot is optional; without it the text is centred in a card.
+// side: 'left' | 'right' = where the media sits. Media slot is optional.
 const { heading, copy, items = [], side = 'right' } = Astro.props;
 ---
-<section class="mx-auto grid max-w-6xl items-center gap-10 px-6 py-16 md:grid-cols-2">
-  <div class:list={[side === 'left' && 'md:order-2']}>
-    {heading && <h2 class="text-3xl md:text-4xl">{heading}</h2>}
-    {copy && <p class="mt-4 text-muted">{copy}</p>}
-    {items.length > 0 && <ul class="mt-6 grid gap-2">{items.map(x => <li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand"></span>{x}</li>)}</ul>}
+<section class="section"><div class="shell grid items-center gap-10 md:grid-cols-2 md:gap-16">
+  <div class:list={['flex flex-col items-start gap-5', side === 'left' && 'md:order-2']}>
+    {heading && <h2 class="h2">{heading}</h2>}
+    {copy && <p class="lead">{copy}</p>}
+    {items.length > 0 && <ul class="grid w-full">{items.map(x => <li class="rowline"><span class="dot"></span><span class="body text-ink">{x}</span></li>)}</ul>}
     <slot name="actions" />
   </div>
-  <div class="rounded-3xl border border-line bg-surface p-8 min-h-48"><slot /></div>
-</section>
+  <div class="panel min-h-48 w-full p-8"><slot /></div>
+</div></section>

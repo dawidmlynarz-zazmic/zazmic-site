@@ -7,13 +7,13 @@ const demos = raw.split('\n').filter(Boolean).map(l => { const [title, copy] = l
 ---
 <Base title="Generative AI Workshops for Teams | Zazmic">
   <Hero headline="Unlock AI's Potential with Zazmic Workshops" subhead="Incorporate generative AI in your products" ctas={[{ label: 'Talk to the Expert', href: '/contact' }]} />
-  <section class="mx-auto max-w-6xl px-6 py-8" data-filter-root>
-    <label class="grid max-w-md gap-1 text-sm"><span class="text-muted">Search</span><input type="search" placeholder="Search..." data-filter-input class="rounded-xl border border-line bg-surface p-3 text-fg" /></label>
-    <p class="mt-3 text-sm text-muted">Industry and functionality filters from the live page are not wired yet; they need a category on each demo.</p>
-    <ul class="mt-8 grid gap-4 md:grid-cols-3">
-      {demos.map(d => <li data-filter-item class="rounded-2xl border border-line bg-surface p-6"><h3 class="text-xl">{d.title}</h3><p class="mt-2 text-muted">{d.copy}</p></li>)}
+  <section class="section py-0 md:py-0" data-filter-root><div class="shell gap-6">
+    <label class="field max-w-md"><span class="field-label">Search</span><input type="search" placeholder="Search..." data-filter-input class="field-input" /></label>
+    <p class="body-sm">Industry and functionality filters from the live page are not wired yet; they need a category on each demo.</p>
+    <ul class="grid w-full gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {demos.map(d => <li data-filter-item class="card gap-3"><h3 class="h5">{d.title}</h3><p class="body">{d.copy}</p></li>)}
     </ul>
-  </section>
+  </div></section>
   <CTA headline="Empower your business with AI today!" label="Book an AI Workshop" href="/contact" />
 </Base>
 <script>

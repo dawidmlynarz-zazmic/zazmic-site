@@ -1,13 +1,13 @@
 ---
 // Structure only: wire to the real consent provider (the live site uses a hosted consent widget) before launch.
 ---
-<div id="cookie-banner" class="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-3xl rounded-2xl border border-line bg-surface p-5 shadow-2xl" role="dialog" aria-label="Cookie consent" hidden>
-  <p class="font-medium">We value your privacy</p>
-  <p class="mt-1 text-sm text-muted">We use cookies to enhance your browsing experience, serve personalised ads or content, and analyse our traffic. By clicking "Accept All", you consent to our use of cookies.</p>
-  <div class="mt-4 flex flex-wrap gap-2 text-sm">
-    <button data-consent="custom" class="rounded-full border border-line px-4 py-2">Customise</button>
-    <button data-consent="reject" class="rounded-full border border-line px-4 py-2">Reject All</button>
-    <button data-consent="accept" class="rounded-full bg-brand px-4 py-2 font-medium text-brand-fg">Accept All</button>
+<div id="cookie-banner" class="fixed inset-x-4 bottom-4 z-[60] mx-auto max-w-3xl border border-line bg-paper p-5 shadow-2xl" role="dialog" aria-label="Cookie consent" hidden>
+  <p class="font-heading text-lg">We value your privacy</p>
+  <p class="body-sm mt-1">We use cookies to enhance your browsing experience, serve personalised ads or content, and analyse our traffic. By clicking "Accept All", you consent to our use of cookies.</p>
+  <div class="mt-4 flex flex-wrap gap-2">
+    <button data-consent="custom" class="fbtn fbtn--line fbtn--sm">Customise</button>
+    <button data-consent="reject" class="fbtn fbtn--line fbtn--sm">Reject All</button>
+    <button data-consent="accept" class="fbtn fbtn--solid fbtn--sm">Accept All</button>
   </div>
 </div>
 <script>

@@ -1,27 +1,25 @@
 ---
 import { nav } from '../../content/site';
 ---
-<header class="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
-  <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4" aria-label="Main">
-    <a href="/" class="font-heading text-xl">Zazmic</a>
-    <ul class="hidden items-center gap-1 md:flex">
+<header class="site-header">
+  <div class="site-header__bar">
+    <a href="/" class="font-heading text-2xl font-medium tracking-tight" aria-label="Zazmic, home">Zazmic</a>
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="Main">
       {nav.map(g => (
-        <li class="group relative">
-          <button class="rounded-lg px-3 py-2 text-sm text-muted group-hover:text-fg group-focus-within:text-fg" aria-haspopup="true">{g.label}</button>
-          <div class="invisible absolute left-0 top-full min-w-64 rounded-2xl border border-line bg-surface p-2 opacity-0 shadow-xl transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-            {g.items.map(([l, h]) => <a href={h} class="block rounded-lg px-3 py-2 text-sm hover:bg-surface-2">{l}</a>)}
-          </div>
-        </li>
+        <div class="nav-item">
+          <button class="nav-btn" aria-haspopup="true">{g.label}</button>
+          <div class="nav-panel">{g.items.map(([l, h]) => <a href={h}>{l}</a>)}</div>
+        </div>
       ))}
-    </ul>
+    </nav>
     <div class="flex items-center gap-3">
-      <a href="/contact" class="rounded-full bg-brand px-5 py-2 text-sm font-medium text-brand-fg">Contact</a>
-      <details class="relative md:hidden">
-        <summary class="cursor-pointer list-none rounded-lg border border-line px-3 py-2 text-sm">Menu</summary>
-        <div class="absolute right-0 mt-2 w-72 rounded-2xl border border-line bg-surface p-4">
-          {nav.map(g => <div class="mb-3"><p class="text-xs uppercase tracking-widest text-muted">{g.label}</p>{g.items.map(([l, h]) => <a href={h} class="block py-1.5 text-sm">{l}</a>)}</div>)}
+      <a href="/contact" class="fbtn fbtn--solid fbtn--sm">Get in touch</a>
+      <details class="relative lg:hidden">
+        <summary class="fbtn fbtn--line fbtn--sm cursor-pointer list-none">Menu</summary>
+        <div class="menu-panel">
+          {nav.map(g => <div class="mb-4"><p class="eyebrow mb-2 text-muted">{g.label}</p>{g.items.map(([l, h]) => <a href={h} class="block py-1.5 text-sm text-ink/80 hover:text-ink">{l}</a>)}</div>)}
         </div>
       </details>
     </div>
-  </nav>
+  </div>
 </header>

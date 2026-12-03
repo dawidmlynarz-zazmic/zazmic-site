@@ -1,11 +1,17 @@
 ---
 const { eyebrow, headline, subhead, ctas = [] } = Astro.props;
 ---
-<section class="mx-auto max-w-6xl px-6 pt-24 pb-16">
-  {eyebrow && <p class="mb-4 text-sm uppercase tracking-widest text-brand">{eyebrow}</p>}
-  <h1 class="max-w-4xl text-5xl md:text-7xl leading-[1.05]">{headline}</h1>
-  {subhead && <p class="mt-6 max-w-2xl text-lg text-muted">{subhead}</p>}
-  <div class="mt-8 flex flex-wrap gap-3">
-    {ctas.map((c, i) => <a href={c.href} class={i === 0 ? 'rounded-full bg-brand px-6 py-3 font-medium text-brand-fg' : 'rounded-full border border-line px-6 py-3'}>{c.label}</a>)}
+<section class="hero">
+  <div class="bends" aria-hidden="true"></div>
+  <div class="hero__fade" aria-hidden="true"></div>
+  <div class="section relative z-10 pb-16 pt-40 md:pb-24 md:pt-48">
+    <div class="shell gap-6 md:gap-8">
+      {eyebrow && <p class="eyebrow hero-rise text-brand" style="--d:.05s">{eyebrow}</p>}
+      <h1 class="h1 hero-rise max-w-[18ch]" style="--d:.15s">{headline}</h1>
+      {subhead && <p class="lead hero-rise max-w-2xl" style="--d:.3s">{subhead}</p>}
+      {ctas.length > 0 && <div class="hero-rise flex flex-wrap gap-3" style="--d:.4s">
+        {ctas.map((c, i) => <a href={c.href} class:list={['fbtn', i === 0 ? 'fbtn--solid' : 'fbtn--line']}>{c.label}</a>)}
+      </div>}
+    </div>
   </div>
 </section>

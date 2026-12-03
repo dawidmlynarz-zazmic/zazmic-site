@@ -12,6 +12,6 @@ const map = e => ({ title: e.title, copy: '', href: `/company/events/${e.route}`
   <Hero eyebrow="Discover technology that gets your business ahead" headline="Equipping Leaders With Tomorrow’s Knowledge, Today" subhead="Live webinars, workshops, and tech talks from Zazmic and Google Cloud experts on AI, cloud, and security." />
   <Collection heading="Upcoming Events" items={up.map(map)} cols={2} linkLabel="Details and registration →" />
   <Collection heading="Past Events" items={past.map(map)} linkLabel="View event →" />
-  <div class="mx-auto max-w-6xl px-6"><a href="/company/past-events" class="text-brand">View All Past Events →</a></div>
+  <div class="section py-0 md:py-0"><div class="shell"><a href="/company/past-events" class="tlink">View all past events <span aria-hidden="true">↗</span></a></div></div>
   <CTA headline="Haven’t found what you’ve been looking for?" copy="Book a personalized workshop with our experts and explore practical ways to put AI to work for your business." label="Book a Personalized Workshop" href="/contact" />
 </Base>

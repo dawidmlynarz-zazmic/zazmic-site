@@ -17,7 +17,7 @@ const isCtaOnly = (s, i) => i === last && s.cta && !s.cards.length && !s.items.l
     {s.stats.length === 0 && s.cards.length > 0 && <CardGrid heading={s.heading} copy={s.copy.join(' ')} cards={s.cards} cols={s.cards.length % 2 === 0 && s.cards.length !== 6 ? 2 : 3} />}
     {s.stats.length === 0 && s.cards.length === 0 && (s.items.length > 0 || s.heading || s.copy.length > 0) && <List heading={s.heading} copy={s.copy.join(' ')} items={s.items} />}
     {s.cta && (
-      <div class="mx-auto max-w-6xl px-6 pb-8"><a href={s.cta.href} class="inline-block rounded-full bg-brand px-6 py-3 font-medium text-brand-fg">{s.cta.label}</a></div>
+      <div class="section py-0 md:py-0"><div class="shell"><a href={s.cta.href} class="fbtn fbtn--solid">{s.cta.label}</a></div></div>
     )}
   </>
 ))}

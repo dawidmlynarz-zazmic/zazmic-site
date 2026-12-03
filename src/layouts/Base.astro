@@ -10,11 +10,12 @@ const { title, description = 'Zazmic: enterprise AI, cloud and engineering.' } =
 <html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0F0920" />
     <title>{title}</title><meta name="description" content={description} />
   </head>
-  <body class="min-h-screen bg-bg text-fg antialiased">
+  <body class="min-h-screen">
     <Banner /><Header />
-    <slot />
+    <main id="main"><slot /></main>
     <Footer />
     <CookieBanner />
   </body>

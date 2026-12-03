@@ -6,9 +6,9 @@ import Form from './blocks/Form.astro';
 const { eyebrow, title, meta = [], lead, related = [], relatedHeading, relatedBase, relatedLabel, cta, form, actions = [] } = Astro.props;
 ---
 <Hero eyebrow={eyebrow} headline={title} ctas={actions} />
-{meta.length > 0 && <section class="mx-auto max-w-6xl px-6 pb-8"><dl class="flex flex-wrap gap-x-12 gap-y-4 border-y border-line py-6">{meta.map(([k, v]) => <div><dt class="text-sm text-muted">{k}</dt><dd class="text-lg">{v}</dd></div>)}</dl></section>}
-<article class="mx-auto max-w-3xl px-6 py-12 leading-relaxed" data-body="summary-only">
-  {lead && <p class="text-lg text-muted">{lead}</p>}
+{meta.length > 0 && <section class="section py-0 md:py-0"><dl class="shell flex-row flex-wrap gap-x-12 gap-y-4 border-y border-ink/10 py-6">{meta.map(([k, v]) => <div><dt class="eyebrow text-muted">{k}</dt><dd class="mt-1 text-lg">{v}</dd></div>)}</dl></section>}
+<article class="section prose-body" data-body="summary-only">
+  {lead && <p class="lead">{lead}</p>}
   <slot />
 </article>
 {form && <Form {...form} />}

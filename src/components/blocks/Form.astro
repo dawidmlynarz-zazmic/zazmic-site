@@ -2,19 +2,21 @@
 // fields: [{name,label,type?,required?}]. No backend yet: action is a placeholder to be wired to the real form handler.
 const { heading, copy, fields = [], submit = 'Submit', action = '#' } = Astro.props;
 ---
-<section class="mx-auto max-w-3xl px-6 py-16">
-  {heading && <h2 class="text-3xl md:text-4xl">{heading}</h2>}
-  {copy && <p class="mt-4 text-muted">{copy}</p>}
-  <form method="post" action={action} class="mt-8 grid gap-4">
+<section class="section"><div class="shell gap-8">
+  {(heading || copy) && <div class="flex flex-col gap-5">
+    {heading && <h2 class="h2">{heading}</h2>}
+    {copy && <p class="lead">{copy}</p>}
+  </div>}
+  <form method="post" action={action} class="grid w-full max-w-3xl gap-5">
     {fields.map(f => (
-      <label class="grid gap-1 text-sm"><span class="text-muted">{f.label}{f.required && ' *'}</span>
+      <label class="field"><span class="field-label">{f.label}{f.required && ' *'}</span>
         {f.type === 'select'
-          ? <select name={f.name} class="rounded-xl border border-line bg-surface p-3 text-fg">{f.options.map(o => <option>{o}</option>)}</select>
+          ? <select name={f.name} class="field-input">{f.options.map(o => <option>{o}</option>)}</select>
           : f.type === 'textarea'
-          ? <textarea name={f.name} required={f.required} rows="4" class="rounded-xl border border-line bg-surface p-3 text-fg"></textarea>
-          : <input name={f.name} type={f.type ?? 'text'} required={f.required} class="rounded-xl border border-line bg-surface p-3 text-fg" />}
+          ? <textarea name={f.name} required={f.required} rows="4" class="field-input"></textarea>
+          : <input name={f.name} type={f.type ?? 'text'} required={f.required} class="field-input" />}
       </label>
     ))}
-    <button class="mt-2 w-fit rounded-full bg-brand px-6 py-3 font-medium text-brand-fg">{submit}</button>
+    <button class="fbtn fbtn--solid mt-2 w-fit">{submit}</button>
   </form>
-</section>
+</div></section>

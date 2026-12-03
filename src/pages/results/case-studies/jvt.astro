@@ -9,16 +9,16 @@ import { jtv as p } from '../../../content/pages';
 ---
 <Base title={p.title}>
   <Hero eyebrow="Case study" headline={p.headline} />
-  <section class="mx-auto max-w-6xl px-6 pb-8">
-    <dl class="flex flex-wrap gap-x-12 gap-y-4 border-y border-line py-6">
-      {p.meta.map(([k, v]) => <div><dt class="text-sm text-muted">{k}</dt><dd class="text-lg">{v}</dd></div>)}
+  <section class="section py-0 md:py-0">
+    <dl class="shell flex-row flex-wrap gap-x-12 gap-y-4 border-y border-ink/10 py-6">
+      {p.meta.map(([k, v]) => <div><dt class="eyebrow text-muted">{k}</dt><dd class="mt-1 text-lg">{v}</dd></div>)}
     </dl>
   </section>
   {p.sections.map(s => s.body
-    ? <section class="mx-auto max-w-6xl px-6 py-12"><h2 class="text-3xl">{s.heading}</h2><p class="mt-4 max-w-3xl text-muted">{s.body}</p></section>
+    ? <section class="section"><div class="shell gap-5"><h2 class="h3">{s.heading}</h2><p class="lead max-w-3xl">{s.body}</p></div></section>
     : <List heading={s.heading} items={s.items} />)}
   <CardGrid heading="Outcomes" copy={p.outcomesIntro} cards={p.outcomes.map(([title, copy]) => ({ title, copy }))} />
-  <section class="mx-auto max-w-6xl px-6 py-12"><h2 class="text-3xl">Conclusion</h2><p class="mt-4 max-w-3xl text-muted">{p.conclusion}</p></section>
+  <section class="section"><div class="shell gap-5"><h2 class="h3">Conclusion</h2><p class="lead max-w-3xl">{p.conclusion}</p></div></section>
   <Collection heading="Related Case Studies" items={p.related} />
   <CTA {...p.cta} />
 </Base>
