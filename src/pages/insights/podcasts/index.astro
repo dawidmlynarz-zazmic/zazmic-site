@@ -1,0 +1,6 @@
+---
+import Base from '../../../layouts/Base.astro';
+import CollectionIndex from '../../../components/CollectionIndex.astro';
+import { podcasts, fmt } from '../../../lib/collections';
+---
+<Base title="AI & Beyond Podcast | Zazmic"><CollectionIndex headline="AI & Beyond for Business" subhead="Welcome to the Zazmic's Podcast where we delve into the latest in artificial intelligence, cybersecurity, cloud technology, and other trending technologies that will define the next decade in business." items={podcasts.map(p => ({ ...p, date: fmt(p.date) }))} base="/insights/podcasts" linkLabel="Listen →" cols={2} /></Base>

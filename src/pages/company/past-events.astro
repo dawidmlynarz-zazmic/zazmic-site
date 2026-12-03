@@ -1,0 +1,6 @@
+---
+import Base from '../../layouts/Base.astro';
+import CollectionIndex from '../../components/CollectionIndex.astro';
+import { events } from '../../lib/collections';
+---
+<Base title="Explore Past Tech Talks, Speakers, and Insights — Zazmic"><CollectionIndex headline="Explore Past Tech Talks, Speakers, and Insights" subhead="Catch up on every Zazmic webinar, masterclass, and live event — recordings and decks available on request." items={events.filter(e => e.status === 'past')} base="/company/events" linkLabel="View event →" cta={{ headline: 'Get Webinar Recording', copy: 'Missed the live session? Request a recording and we’ll send it straight to your inbox.', label: 'Request Recording', href: '/contact' }} /></Base>

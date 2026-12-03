@@ -1,0 +1,14 @@
+upcoming|fast-track-to-secure-enterprise-ai-with-gemini-enterprise||Fast-Track to Secure Enterprise AI with Gemini Enterprise|https://rsvp.withgoogle.com/events/gemini-enterprise-webinar-with-zazmic-inc
+upcoming|gemini-enteprise-for-legal-webinar||Gemini Enteprise for Legal Webinar|https://rsvp.withgoogle.com/events/gemini-enterprise-legal
+past|gemini-enterprise-for-business-webinar|2026-12-02 · Online|Gemini Enterprise for Business Webinar|
+past|zazmic-google-cloud-mandiant-security-webinar|2026-12-01 · Online|Zazmic + Google Cloud: Mandiant Security Webinar|
+past|zazmic-startups-day-or-france|2026-11-18 · In-person, France|Zazmic Startups Day | France|
+past|l-ia-agentique-au-coeur-du-velodrome-or-france|2026-11-12 · In-person, Marseille|L'IA Agentique au Coeur du Vélodrome | France|
+past|l-ia-agentique-au-coeur-du-parc-olympique-lyonnais-or-france|2026-11-10 · In-person, Décines-Charpieu|L'IA Agentique au Coeur du Parc Olympique Lyonnais | France|
+past|secure-enterprise-ai-gemini-enterprise-chrome-enterprise-premium-or-usa|2026-11-05 · Online, USA|Secure Enterprise AI: Gemini Enterprise+Chrome Enterprise Premium | USA|
+past|gemini-enterprise-for-legal-live-demo-or-usa|2026-11-04 · Online, USA|Gemini Enterprise for Legal: Live Demo | USA|
+past|gemini-enterprise-in-action-implementations-antigravity-and-ai-compliance-or-zurich|2026-10-30 · In-person, Zurich|Gemini Enterprise in Action: Implementations, Antigravity & AI Compliance | Zurich|
+past|from-ai-assistance-to-agentic-workflows-gemini-enterprise-live-or-emea|2026-10-29 · Online, EMEA|From AI Assistance to Agentic Workflows: Gemini Enterprise Live | EMEA|
+past|driving-ai-adoption-and-efficiency-in-your-business-with-gemini-enterprise-or-iberia|2026-10-22 · Online, Iberia|Driving AI Adoption & Efficiency in Your Business with Gemini Enterprise | IBERIA|
+past|build-your-company-s-ai-brain-with-gemini-enterprise-and-antigravity|2026-10-20 · Online, UAE|Build Your Company's AI Brain with Gemini Enterprise & Antigravity | UAE|
+past|wiz-ai-app-securing-modern-ai-applications-from-code-to-runtime|2026-10-14 · Online|WIZ AI-APP: Securing Modern AI Applications, From Code to Runtime|

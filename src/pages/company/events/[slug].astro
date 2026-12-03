@@ -1,0 +1,12 @@
+---
+import Base from '../../../layouts/Base.astro';
+import DetailPage from '../../../components/DetailPage.astro';
+import { events } from '../../../lib/collections';
+export function getStaticPaths() {
+  return events.map(entry => ({ params: { slug: entry.route }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<Base title={`${entry.title} — Zazmic`}>
+  <DetailPage eyebrow={entry.status === 'upcoming' ? 'Upcoming event' : 'Past event'} title={entry.title} meta={entry.meta ? [['When and where', entry.meta]] : []} actions={entry.href ? [{ label: 'Register', href: entry.href }] : []} cta={{ headline: 'Haven’t found what you’ve been looking for?', copy: 'Book a personalized workshop with our experts.', label: 'Book a Personalized Workshop', href: '/contact' }} />
+</Base>

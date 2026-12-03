@@ -1,0 +1,12 @@
+---
+import Base from '../../../layouts/Base.astro';
+import DetailPage from '../../../components/DetailPage.astro';
+import { podcasts, fmt } from '../../../lib/collections';
+export function getStaticPaths() {
+  return podcasts.map(entry => ({ params: { slug: entry.route }, props: { entry, related: podcasts.filter(p => p.route !== entry.route).slice(0, 3) } }));
+}
+const { entry, related } = Astro.props;
+---
+<Base title={`${entry.title} | Zazmic Podcast`}>
+  <DetailPage eyebrow="Podcast" title={entry.title} meta={[['Published', fmt(entry.date)], ['Length', entry.meta]]} lead={entry.summary} related={related.map(r => ({ ...r, date: fmt(r.date) }))} relatedHeading="More Episodes" relatedBase="/insights/podcasts" relatedLabel="Listen →" cta={{ headline: 'Stay ahead of the curve with Zazmic’s Podcast!', label: 'Subscribe today', href: '/insights/podcasts' }} />
+</Base>

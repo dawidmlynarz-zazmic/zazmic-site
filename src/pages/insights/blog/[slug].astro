@@ -1,0 +1,12 @@
+---
+import Base from '../../../layouts/Base.astro';
+import DetailPage from '../../../components/DetailPage.astro';
+import { posts, fmt } from '../../../lib/collections';
+export function getStaticPaths() {
+  return posts.map(entry => ({ params: { slug: entry.route }, props: { entry, related: posts.filter(p => p.route !== entry.route).slice(0, 3) } }));
+}
+const { entry, related } = Astro.props;
+---
+<Base title={`${entry.title} | Zazmic`}>
+  <DetailPage eyebrow="Blog" title={entry.title} meta={[['Published', fmt(entry.date)]]} lead={entry.summary} related={related.map(r => ({ ...r, date: fmt(r.date) }))} relatedHeading="Related Articles" relatedBase="/insights/blog" relatedLabel="Read Article →" cta={{ headline: 'Start your AI transformation today', copy: 'Let’s define the next step together.', label: 'Book a FREE Consultation', href: '/contact' }} />
+</Base>

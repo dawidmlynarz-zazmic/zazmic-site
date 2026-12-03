@@ -1,0 +1,6 @@
+---
+import Base from '../../../layouts/Base.astro';
+import CollectionIndex from '../../../components/CollectionIndex.astro';
+import { whitepapers } from '../../../lib/collections';
+---
+<Base title="Zazmic Whitepapers"><CollectionIndex headline="Knowledge That Drives Innovation: Explore Our Tech Research" items={whitepapers} base="/insights/whitepapers" linkLabel="Read On →" cta={{ headline: 'Your Business is Unique – Your Solutions Should Be Too', copy: 'Let us help! Our tailored workshops dive deep into your challenges and goals, delivering AI tools and strategies crafted specifically for your business needs.', label: 'BOOK A PERSONALIZED WORKSHOP', href: '/contact' }} /></Base>

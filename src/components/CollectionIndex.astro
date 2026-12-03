@@ -1,0 +1,9 @@
+---
+import Hero from './blocks/Hero.astro';
+import Collection from './blocks/Collection.astro';
+import CTA from './blocks/CTA.astro';
+const { headline, subhead, items = [], base, linkLabel = 'Read more →', cols = 3, cta } = Astro.props;
+---
+<Hero headline={headline} subhead={subhead} />
+<Collection items={items.map(i => ({ title: i.title, copy: i.summary ?? '', href: i.href ?? `${base}/${i.route}`, meta: [i.date, i.meta].filter(Boolean).join(' · ') }))} cols={cols} linkLabel={linkLabel} />
+{cta && <CTA {...cta} />}

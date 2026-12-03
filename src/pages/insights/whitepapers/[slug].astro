@@ -1,0 +1,12 @@
+---
+import Base from '../../../layouts/Base.astro';
+import DetailPage from '../../../components/DetailPage.astro';
+import { whitepapers } from '../../../lib/collections';
+export function getStaticPaths() {
+  return whitepapers.map(entry => ({ params: { slug: entry.route }, props: { entry, related: whitepapers.filter(p => p.route !== entry.route).slice(0, 3) } }));
+}
+const { entry, related } = Astro.props;
+---
+<Base title={`${entry.title} | Zazmic Whitepapers`}>
+  <DetailPage eyebrow="Whitepaper" title={entry.title} lead={entry.summary} form={{ heading: 'Get the whitepaper', copy: 'Enter your details and we will send you the download link.', fields: [{ name: 'name', label: 'Name', required: true }, { name: 'email', label: 'Work email', type: 'email', required: true }, { name: 'company', label: 'Company' }], submit: 'Download whitepaper' }} related={related} relatedHeading="More Whitepapers" relatedBase="/insights/whitepapers" relatedLabel="Read On →" />
+</Base>

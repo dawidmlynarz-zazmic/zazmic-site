@@ -1,0 +1,13 @@
+---
+import Base from '../../../layouts/Base.astro';
+import DetailPage from '../../../components/DetailPage.astro';
+import { caseStudies } from '../../../lib/collections';
+// jvt has a hand-built page with the full extracted body; the rest show the listing summary until bodies are imported.
+export function getStaticPaths() {
+  return caseStudies.filter(c => c.route !== 'jvt').map(entry => ({ params: { slug: entry.route }, props: { entry, related: caseStudies.filter(c => c.route !== entry.route).slice(0, 3) } }));
+}
+const { entry, related } = Astro.props;
+---
+<Base title={`${entry.title} — Zazmic Case Study`}>
+  <DetailPage eyebrow="Case study" title={entry.title} lead={entry.summary} related={related} relatedHeading="Related Case Studies" relatedBase="/results/case-studies" relatedLabel="Read Case Study →" cta={{ headline: 'Ready to Transform Your Business?', copy: "Let's discuss how Zazmic can help you achieve similar results with AI and cloud solutions.", label: 'Get in Touch', href: '/contact' }} />
+</Base>

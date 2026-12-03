@@ -1,0 +1,48 @@
+JVT|JTV|Zazmic helped JTV unify siloed retail and broadcast data with Gemini Enterprise, enabling natural language access to product and pricing insights, cutting show planning time by 40% and tripling merchandising efficiency with secure, AI-driven workflows.
+merlin|Merlin|Zazmic helped Merlin build a secure AI analytics layer that turns complex music data into instant, conversational insights, enabling faster decisions, protected benchmarking, and scalable analytics for music labels and distributors.
+AIVoice|AI Voice|Learn how Gemini, Vertex AI, and Google Cloud power a real-time voice agent capable of conversation, action execution, and UI updates.
+QMSplatform|QMS platform|Migrated a custom QMS platform to Google Cloud, enabling secure access, stronger performance, and cost-efficient operations.
+eazy-ops|EazyOps|How EazyOPS Increased Infrastructure Ticket Resolution 3x with Claude
+globalapparel|Apparel Manufacturer|Zazmic helped a premier global apparel manufacturer & supplier to GAP & Levi's enhance their retail supply chain across India, Bahrain, Jordan & Bangladesh.
+eCommerce|Health and wellness eCommerce company|See how Zazmic unified Oracle, Salesforce, and Google Analytics data in BigQuery to enable a 360° customer view and smarter reporting.
+Aavia|Women’s HealthTech Company|Discover how Zazmic used Google Cloud AI, RAG, and cloud optimization to personalize health guidance and reduce platform costs.
+Healthcare|Healthcare IT Provider|See how Zazmic built a resilient Google Cloud health gateway with 97% faster failover, zero downtime, and verified EU data residency.
+Galco|Galco AI Commerce Search|Discover how Zazmic helped Galco validate AI-powered search, recommendations, and merchandising controls on Google Cloud.
+StarwoodCapitalGroup|Starwood Capital Group|See how Zazmic helped Starwood Capital use Gemini Enterprise, Snowflake, and AI search to accelerate investment analysis and reduce information retrieval time.
+public-sector|State Cultural & Research Institution|See how Zazmic used Gemini and Google Cloud to accelerate historical transcription, reduce storage costs, and enable semantic search.
+defense-technology|Innovative Defense Technologies (IDT)|See how Zazmic helped IDT deploy Google Gemini in a FedRAMP High environment, unify enterprise data, and scale secure AI to 500 users.
+vellows|VELLOWS|See how Zazmic helped VELLOWS use Gemini Enterprise and Google Cloud to centralize knowledge, automate proposals, and accelerate proposal creation 14x.
+philanthropic-intermediary|Philanthropic Intermediary|See how Zazmic built a secure GenAI solution to automate complex donation document review, checklist validation, and document Q&A.
+lawfirm|U.S. Patent Law Firm|See how Zazmic built a secure AI workspace on Google Cloud for patent search, workflow automation, and sensitive legal data processing.
+finance|European Financial Services Company|See how Zazmic helped a financial services company connect Microsoft data, deploy Gemini Enterprise, and enable secure knowledge search across four departments.
+creps|Creps United Publications|Consolidating Legacy Mail Servers, Local Archives, and Personal Gmail into Google Workspace
+GWS-tenant-consolidation|Post-Acquisition Google Workspace Tenant Consolidation|A consumer electronics brand needed to consolidate Google Workspace tenants after an acquisition, migrating 70 users, 31 Shared Drives, and 6 TB of data while preserving branded email addresses and separate device policies.
+franchise-network|Franchise Network Email Migration and Google Workspace Security Assessment|See how Zazmic helped a Commercial Hygiene Services Provider with Franchise Network Email Migration and Google Workspace Security Assessment
+Healthtech|Multi-Tenant Google Workspace Consolidation Under SOC 2 and HIPAA Requirements|See how Zazmic helped a Healthcare Technology Company with Multi-Tenant Google Workspace Consolidation Under SOC 2 and HIPAA Requirements
+effectivelab-els|Effectivelab ELS|Zazmic replaced ELS's manual quotation process with a Vertex AI-powered product-matching engine, turning vague customer requests into accurate SKU matches and enabling rapid, error-free handling of global inquiries.
+sightwise|Sightwise|Zazmic migrated Sightwise, a European AI manufacturing platform from a complex on-prem GPU Kubernetes environment to a scalable Google Cloud GKE infrastructure optimized for high-performance AI workloads.
+moii-ai|Moii AI|Moii AI needed to accelerate its real-time object detection training by replacing a slow, manual video annotation process. The team required a scalable, cost-efficient solution on Google Cloud to handle growing datasets and maintain high-quality labels.
+playbac|Playbac|Using Dialogflow and Gemini Pro on Google Cloud, Zazmic built Playbac's AI-powered chatbot to handle recurring inquiries with fast, accurate, and scalable responses.
+teldar|Teldar|For a Swiss AI consultancy, Zazmic built an automated scale-to-zero AI/ML platform on GCP, using event-driven workflows and spot H100 GPUs to deliver cost-efficient, high-performance compute on demand.
+sindric|Sindric|Sindric is a DeFi developer that leveraged Zazmic's AI-powered GCP pipeline to identify, score, and rank high-impact crypto influencers efficiently.
+pubquiz|PubQuiz|A serverless, Google Cloud-powered platform for live, nationwide online quiz events, built to handle dramatic traffic surges during scheduled competitions.
+athena-intelligence|Athena Intelligence|A climate risk analytics platform turning geospatial data into actionable wildfire risk insights for insurance, utilities, and real estate sectors across multiple U.S. states.
+pixie|Pixie|An AI-powered navigator for startup success that delivers individualized roadmaps and intelligent advisory to help founders scale, while giving investors metrics to assess potential.
+lets-forage|Let's Forage|AI-powered media campaign orchestration platform enabling global brands to create personalized, culturally authentic advertising campaigns at scale, integrated with Meta's ad ecosystem on GCP.
+newsweek|Newsweek|AI-powered content discovery for Newsweek, helping 100M+ monthly readers rapidly locate relevant stories across an extensive, multilingual content library to boost engagement.
+tort-experts|Tort Experts|AI-powered lead scoring for a legal services company, using predictive modeling on Google Cloud to identify high-value prospects and connect individuals with specialized law firms.
+ai-auto-time-recorder|AI Auto Time Recorder|Automated time tracking using natural language processing to convert plain-language work descriptions into structured Zoho time entries, eliminating manual project and task selection.
+sow-generation|SOW Generation|Generative AI tool that transforms workshop documentation into polished Statement of Work documents, reducing creation time from 2-3 hours to approximately 30 minutes per document.
+ai-bobby|AI Bobby|AI-powered protein function prediction for food innovation, leveraging generative AI to accelerate alternative protein development and reduce costs for sustainable food products.
+blooloop|Blooloop|An AI-powered chatbot (BlooBot) for visitor attraction professionals, using Vertex AI, Dialogflow, and Cloud Run to help users navigate extensive content through natural language queries.
+edtech-platform|EdTech Platform|A comprehensive math learning platform with interactive content, personalized practice, exam simulations, and progress tracking across desktop and mobile, built on Angular, Swift, and GCP.
+europes-bank|Europe's Bank|Modernization of a leading European bank's online banking platform using Angular, Java, and Material UI, including transition from waterfall to Agile SCRUM and automated testing.
+richr|Richr|Digital platforms for real estate technology company Richr, streamlining property buying and selling processes while navigating complex federal, state, and local regulations.
+mercury|Mercury|A fintech trade credit insurance platform providing lead-to-cash risk assessment, automated policy management, and claims processing — scaling the client from zero to $25M in annual revenue.
+ihr-health|IHR Health|Cloud-native healthcare solutions enhancing information interchange across healthcare entities, enabling faster, more secure data exchange while reducing manual errors and documentation burden.
+boostr|Boostr|Revenue management platform for media companies.
+idgital|iDgital|Digital transformation solutions.
+sounding-board-2-0|Sounding Board 2.0|Leadership coaching platform.
+mit-public-health-radar|MIT Public Health Radar|Public health monitoring and analytics platform.
+rakuten|Rakuten|E-commerce and digital marketplace solutions.
+dressx|DressX|Digital fashion marketplace platform.

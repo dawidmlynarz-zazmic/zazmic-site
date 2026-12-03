@@ -1,0 +1,7 @@
+---
+import Base from '../../../layouts/Base.astro';
+import CollectionIndex from '../../../components/CollectionIndex.astro';
+import { posts } from '../../../lib/collections';
+import { fmt } from '../../../lib/collections';
+---
+<Base title="AI & Cloud Insights Blog | Zazmic"><CollectionIndex headline="Insights & Resources" subhead="Explore case studies, technical deep-dives, and thought leadership on AI, cloud infrastructure, and enterprise transformation." items={posts.map(p => ({ ...p, date: fmt(p.date) }))} base="/insights/blog" linkLabel="Read Article →" /></Base>

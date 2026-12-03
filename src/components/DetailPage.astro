@@ -1,0 +1,16 @@
+---
+import Hero from './blocks/Hero.astro';
+import Collection from './blocks/Collection.astro';
+import CTA from './blocks/CTA.astro';
+import Form from './blocks/Form.astro';
+const { eyebrow, title, meta = [], lead, related = [], relatedHeading, relatedBase, relatedLabel, cta, form, actions = [] } = Astro.props;
+---
+<Hero eyebrow={eyebrow} headline={title} ctas={actions} />
+{meta.length > 0 && <section class="mx-auto max-w-6xl px-6 pb-8"><dl class="flex flex-wrap gap-x-12 gap-y-4 border-y border-line py-6">{meta.map(([k, v]) => <div><dt class="text-sm text-muted">{k}</dt><dd class="text-lg">{v}</dd></div>)}</dl></section>}
+<article class="mx-auto max-w-3xl px-6 py-12 leading-relaxed" data-body="summary-only">
+  {lead && <p class="text-lg text-muted">{lead}</p>}
+  <slot />
+</article>
+{form && <Form {...form} />}
+{related.length > 0 && <Collection heading={relatedHeading} items={related.map(i => ({ title: i.title, copy: i.summary ?? '', href: `${relatedBase}/${i.route}`, meta: [i.date, i.meta].filter(Boolean).join(' · ') }))} linkLabel={relatedLabel} />}
+{cta && <CTA {...cta} />}

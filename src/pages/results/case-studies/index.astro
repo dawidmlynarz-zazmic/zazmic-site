@@ -1,0 +1,6 @@
+---
+import Base from '../../../layouts/Base.astro';
+import CollectionIndex from '../../../components/CollectionIndex.astro';
+import { caseStudies } from '../../../lib/collections';
+---
+<Base title="Case Studies | Zazmic"><CollectionIndex headline="Case Studies" subhead="Real results from enterprise AI, cloud and engineering projects." items={caseStudies} base="/results/case-studies" linkLabel="See Full Case →" cta={{ headline: 'Ready to Transform Your Business?', copy: "Let's discuss how Zazmic can help you achieve similar results with AI and cloud solutions.", label: 'Get in Touch', href: '/contact' }} /></Base>

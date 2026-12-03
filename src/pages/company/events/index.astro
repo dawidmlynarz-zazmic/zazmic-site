@@ -1,0 +1,17 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Hero from '../../../components/blocks/Hero.astro';
+import Collection from '../../../components/blocks/Collection.astro';
+import CTA from '../../../components/blocks/CTA.astro';
+import { events } from '../../../lib/collections';
+const up = events.filter(e => e.status === 'upcoming');
+const past = events.filter(e => e.status === 'past').slice(0, 3);
+const map = e => ({ title: e.title, copy: '', href: `/company/events/${e.route}`, meta: e.meta });
+---
+<Base title="Equipping Leaders With Tomorrow’s Knowledge, Today — Zazmic">
+  <Hero eyebrow="Discover technology that gets your business ahead" headline="Equipping Leaders With Tomorrow’s Knowledge, Today" subhead="Live webinars, workshops, and tech talks from Zazmic and Google Cloud experts on AI, cloud, and security." />
+  <Collection heading="Upcoming Events" items={up.map(map)} cols={2} linkLabel="Details and registration →" />
+  <Collection heading="Past Events" items={past.map(map)} linkLabel="View event →" />
+  <div class="mx-auto max-w-6xl px-6"><a href="/company/past-events" class="text-brand">View All Past Events →</a></div>
+  <CTA headline="Haven’t found what you’ve been looking for?" copy="Book a personalized workshop with our experts and explore practical ways to put AI to work for your business." label="Book a Personalized Workshop" href="/contact" />
+</Base>
