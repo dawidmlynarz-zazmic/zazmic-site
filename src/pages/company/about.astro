@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/blocks/Hero.astro';
+import CardGrid from '../../components/blocks/CardGrid.astro';
+import People from '../../components/blocks/People.astro';
+import CTA from '../../components/blocks/CTA.astro';
+const milestones = [
+  { title: 'Early Days', copy: 'In the best traditions of Silicon Valley startups, Zazmic was born in the garage of a San Francisco house, when Yann, Tristan and Yuriy started their first project together.' },
+  { title: 'Going Global', copy: 'Within three years, Zazmic became a 200+ experts strong full-stack support system behind Fortune 500s and fast-growth startups all over the world. Offices were opened in Dnipro, Barcelona and San Francisco.' },
+  { title: 'Startups', copy: 'In 2015 we made our first successful investment in startups. 3 years later, Zazmic is spinning off an average of 3 startups per year.' },
+  { title: 'Partnerships', copy: "As soon as our team got fully trained and certified, Zazmic became a Google Cloud Premier Partner—Google's recognized and trusted resource to support our clients in the cloud with cutting-edge solutions and innovation tools. We passed 250 employees in late 2018." },
+  { title: 'Software', copy: "The experience and knowledge we gained along the way gave us new perspectives, and inspired us to create Zazmic's own software that would change the way teams approach collaboration, product development, and execution. This is how our latest project management platform Z-stream was built." },
+  { title: 'Going Global', copy: 'Today, Zazmic is present across five continents. Our geographically diverse, multicultural team now consists of employees from 42 countries (and counting).' },
+  { title: 'AI Takeoff', copy: "Zazmic stays ahead of the curve, diving headfirst into Artificial Intelligence in 2024. We don't just build cutting-edge AI-powered tools internally; we equip our team with the knowledge of the most groundbreaking solutions available, leading the way as a top AI/Gen AI services provider. Knowledge sharing is a core value at Zazmic, so we host tech talks across the USA and Europe, educating businesses on the potential of AI and empowering them to leverage its transformative power." },
+  { title: 'The Agentic Era', copy: "Zazmic is going all-in on the solutions that are defining the next wave of innovation: AI agentic systems and AI-powered cybersecurity. We've launched our own AI agent marketplace to help clients find and deploy the most powerful solutions for their business needs." },
+];
+const team = [
+  { name: 'Yann Kronberg', role: 'CTO & Co-Founder', bio: 'With 18 years of technology management experience in the software, open source & AdTech industries, including multiple successful start-up ventures and one IPO.' },
+  { name: 'Yuriy Yakovlev', role: 'Chief Architect & Co-Founder', bio: "Software Engineer with 15 years' experience working in projects across full product lifecycle in Agile methodologies and in-depth knowledge of software engineering best practices." },
+  { name: 'Tristan Peirotes', role: 'Biz Dev (Europe) & Co-Founder', bio: 'Scholar and entrepreneur with background in Business Administration, Macroeconomics, Industrial Economics, Development Economics and Ecological Economics.' },
+  { name: 'Julie Sanders', role: 'CMO', bio: 'Julie has a diverse background with more than 15 years in marketing, client services and operations. She has substantial experience of working with companies of various types and sizes.' },
+];
+---
+<Base title="About Zazmic | AI Consulting Company">
+  <Hero headline="About Us" subhead="Zazmic.ai is a Google Cloud Premier Partner and a global leader in cloud, AI/GenAI, and cybersecurity solutions. Since 2013, we've empowered clients—from startups to Fortune 500s—to dominate their markets through powerful technology. With our international team of specialists, we deliver a full range of IT solutions, including custom app development, design, agentic AI, ML, analytics, and migrations." />
+  <CardGrid heading="Important Milestones" cards={milestones} cols={4} />
+  <div id="leadership"><People heading="Executive Team" people={team} /></div>
+  <CTA headline="Start your AI transformation today" label="Book a FREE Consultation" href="/contact" />
+</Base>

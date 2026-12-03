@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/blocks/Hero.astro';
+import Form from '../components/blocks/Form.astro';
+import CardGrid from '../components/blocks/CardGrid.astro';
+const offices = [
+  { title: 'Zazmic Brazil Ltda', copy: 'Av. Paulista 1765, Andar 7 Conj. 72 CEP: 01.311-930, Bela Vista São Paulo, Brazil · sales@zazmic.com' },
+  { title: 'Zazmic Ukraine LLC', copy: 'Krutohirnyi Descent, 12B Dnipro, 49000 Ukraine · sales@zazmic.com' },
+  { title: 'Zazmic Inc Limited', copy: 'Ground floor, 71 Lower Baggot Str., Dublin, D02 P593, IE Ireland · sales-emea@zazmic.ie' },
+  { title: 'Zazmic GmbH', copy: 'Erzherzog Johann-Straße 9, 8700 Leoben, Austria · leoben@zazmic.at' },
+  { title: 'Zazmic India Private Limited', copy: 'H.No 29, G4, Padmavathi Plaza, KVR Rainbow Colony, Bachupally, Hyderabad, Telangana, 500090 India · sales-emea@zazmic.ie' },
+  { title: 'Zazmic Pakistan (Private) Limited', copy: 'Islamabad, Islamabad Capital Territory (I.C.T.) Pakistan · sales@zazmic.com' },
+];
+---
+<Base title="Contact Zazmic | AI Consulting Partner">
+  <Hero headline="Contact Us" subhead="Start a project! Please fill out a form and we'll reach out to you as soon as we can." />
+  <Form heading="Get Free Estimate" copy="We're ready to step in at any stage of your development process and be there for you from start to finish, from idea to launch, and beyond." submit="Submit Your Project" fields={[
+    { name: 'region', label: 'Choose your region:', type: 'select', options: ['NORTHAM', 'EMEA', 'APAC', 'LATAM'] },
+    { name: 'first_name', label: 'First Name', required: true },
+    { name: 'last_name', label: 'Last Name', required: true },
+    { name: 'email', label: 'E-mail', type: 'email', required: true },
+    { name: 'company', label: 'Company Name', required: true },
+    { name: 'title', label: 'Job Title', required: true },
+    { name: 'phone', label: 'Phone Number', type: 'tel', required: true },
+    { name: 'project', label: 'Describe your project', type: 'textarea', required: true },
+  ]} />
+  <section class="mx-auto max-w-3xl px-6 pb-4 text-sm text-muted">By submitting this form, you agree to our <a class="underline" href="/privacy-policy">Privacy Policy</a> and <a class="underline" href="/terms-of-service">Terms of Service</a>.</section>
+  <CardGrid heading="Our headquarter" cards={[{ title: 'Zazmic Inc', copy: 'Salesforce Tower 415 Mission St, San Francisco, CA 94105 · 415-728-1621 · sales@zazmic.com' }]} cols={2} />
+  <CardGrid heading="Local centers" cards={offices} />
+</Base>

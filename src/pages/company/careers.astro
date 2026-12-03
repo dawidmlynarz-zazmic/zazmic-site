@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/blocks/Hero.astro';
+import Collection from '../../components/blocks/Collection.astro';
+import CTA from '../../components/blocks/CTA.astro';
+// Vacancies are a live feed on zazmic.ai (1 listed on 2026-12-03). Replace with the real jobs source.
+const jobs = [{ title: 'Senior IT Infrastructure & Cloud Administrator', copy: '', meta: 'DevOps · Senior · Remote · LATAM / EUROPE', href: '#' }];
+---
+<Base title="Careers at Zazmic | AI Consulting Jobs">
+  <Hero headline="We are Hiring" subhead="Join our global team of 450+ engineers building the future of enterprise AI across 42 countries." />
+  <Collection heading={`${jobs.length} position found`} items={jobs} cols={2} linkLabel="View vacancy →" />
+  <CTA headline="Talent League" copy="Do not see a fit? Tell us about yourself." label="Contact us" href="/contact" />
+</Base>

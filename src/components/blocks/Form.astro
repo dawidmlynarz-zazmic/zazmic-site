@@ -8,7 +8,9 @@ const { heading, copy, fields = [], submit = 'Submit', action = '#' } = Astro.pr
   <form method="post" action={action} class="mt-8 grid gap-4">
     {fields.map(f => (
       <label class="grid gap-1 text-sm"><span class="text-muted">{f.label}{f.required && ' *'}</span>
-        {f.type === 'textarea'
+        {f.type === 'select'
+          ? <select name={f.name} class="rounded-xl border border-line bg-surface p-3 text-fg">{f.options.map(o => <option>{o}</option>)}</select>
+          : f.type === 'textarea'
           ? <textarea name={f.name} required={f.required} rows="4" class="rounded-xl border border-line bg-surface p-3 text-fg"></textarea>
           : <input name={f.name} type={f.type ?? 'text'} required={f.required} class="rounded-xl border border-line bg-surface p-3 text-fg" />}
       </label>

@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Banner from '../components/chrome/Banner.astro';
 import Header from '../components/chrome/Header.astro';
+import CookieBanner from '../components/chrome/CookieBanner.astro';
 import Footer from '../components/chrome/Footer.astro';
 const { title, description = 'Zazmic: enterprise AI, cloud and engineering.' } = Astro.props;
 ---
@@ -15,5 +16,6 @@ const { title, description = 'Zazmic: enterprise AI, cloud and engineering.' } =
     <Banner /><Header />
     <slot />
     <Footer />
+    <CookieBanner />
   </body>
 </html>

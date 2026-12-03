@@ -1,0 +1,22 @@
+Magik.ai|Get more leads and improve your email marketing with AI-generated content from Magik.ai.
+Great Shopping experience|Shop fashion shows and instantly find the clothes you want to buy from videos and photos.
+Top notch Car Customer Service Experience|Effortlessly book your car maintenance online with your local dealership.
+AI Powered SQL Tables Generator|Save time and effort building databases with our AI-powered smart SQL table generator.
+AI Powered Website builder|Build your dream website in minutes, code-free, with our AI-powered website builder.
+AI Travel Assistant|Plan your perfect trip effortlessly with our AI-powered travel assistant for discovery and booking.
+Legal Document Intelligence: Summarization & Search|Instantly find, access, and quickly understand your legal documents with AI.
+Knowledge Extraction|Find information instantly and boost productivity with a search across all your company files.
+Blog Generation|Save time creating blog content with our content generator that creates both text and images.
+Website Search|Make your website user-friendly and improve customer satisfaction with a powerful website search.
+Match Job Description|Streamline your hiring process and find top talent faster by instantly matching resumes to job descriptions.
+Gen AI Doctor|Get instant health advice with Gen AI Doctor, available 24/7.
+AI Voice|Transform your audio with AI: speech conversion, voice cloning, accent adaptation, and accurate transcription.
+AI CV Builder|Stand out from the competition with professional, tailored CVs created in minutes.
+Invoice Parser|Stop manual data entry: automatically extract information from invoices with our Google Document AI-powered parser.
+Bike Inspection Tool|Improve bike quality control and manufacturing efficiency with our AI-powered defect and serial number inspection tool.
+Medical Session Summarizer|Enhance patient care with AI that summarizes medical notes (handwritten or typed) and provides tailored recommendations.
+Email Classifier for Logistics|AI-powered system that automatically classifies customer emails related to delivery problems—such as delays, lost packages, or address errors—for a logistics company.
+Lincoln Documents Search|Search and analyze historical Lincoln documents with our AI-powered search tool.
+Email Triage for Insurance Coverage|Analyzes incoming customer emails to determine whether a claim or inquiry is covered under their insurance policy. Also includes an AI-powered chat assistant.
+AI Agents Gallery|Collection of 100+ Google Gemini-powered AI agents for different workflows
+Digital Fitting Room|A digital fitting room that lets you experiment with clothes for a realistic experience.

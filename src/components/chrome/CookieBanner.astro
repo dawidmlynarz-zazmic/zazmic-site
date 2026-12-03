@@ -1,0 +1,21 @@
+---
+// Structure only: wire to the real consent provider (the live site uses a hosted consent widget) before launch.
+---
+<div id="cookie-banner" class="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-3xl rounded-2xl border border-line bg-surface p-5 shadow-2xl" role="dialog" aria-label="Cookie consent" hidden>
+  <p class="font-medium">We value your privacy</p>
+  <p class="mt-1 text-sm text-muted">We use cookies to enhance your browsing experience, serve personalised ads or content, and analyse our traffic. By clicking "Accept All", you consent to our use of cookies.</p>
+  <div class="mt-4 flex flex-wrap gap-2 text-sm">
+    <button data-consent="custom" class="rounded-full border border-line px-4 py-2">Customise</button>
+    <button data-consent="reject" class="rounded-full border border-line px-4 py-2">Reject All</button>
+    <button data-consent="accept" class="rounded-full bg-brand px-4 py-2 font-medium text-brand-fg">Accept All</button>
+  </div>
+</div>
+<script>
+  const el = document.getElementById('cookie-banner');
+  let saved: string | null = null;
+  try { saved = localStorage.getItem('consent'); } catch {}
+  if (el && !saved) el.hidden = false;
+  el?.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.consent !== 'custom') { try { localStorage.setItem('consent', b.dataset.consent!); } catch {} el.hidden = true; }
+  }));
+</script>

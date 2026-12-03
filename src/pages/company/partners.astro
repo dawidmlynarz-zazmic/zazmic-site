@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/blocks/Hero.astro';
+import Tabs from '../../components/blocks/Tabs.astro';
+import CardGrid from '../../components/blocks/CardGrid.astro';
+import CTA from '../../components/blocks/CTA.astro';
+// Partner names are logos on the live page; the tab labels use the live group headings.
+const partners = [
+  { label: 'Cloud, AI, and Security Foundation', title: 'Key services', copy: 'Google Cloud migration and modernization · Gemini Enterprise & Vertex AI · BigQuery, Looker, Dataflow · GKE and cloud infrastructure · Google Security Operations', items: ['Free migration for eligible companies', 'Funded modernization workshops', 'AI POC credits for qualified projects', 'Gemini and Vertex AI implementation', 'Cloud architecture and cost optimization', 'Secure, AI-ready infrastructure'] },
+  { label: 'Enterprise AI and Agentic Workflows', title: 'Key services', copy: 'Claude for Enterprise · Claude Code · Claude Developer Platform · Model Context Protocol connectors · Agent SDK · Enterprise AI workflows', items: ['Claude adoption strategy', 'Secure enterprise AI workflows', 'Claude Code for engineering teams', 'Custom agents and MCP connectors', 'Internal knowledge automation', 'Human-in-the-loop governance'] },
+  { label: 'Code-to-Cloud Security', title: 'Key services', copy: 'Wiz Code · Wiz Cloud · Wiz Defend · Cloud security posture management · Vulnerability management · Container and Kubernetes security · DSPM, CIEM, CWPP, CDR · Threat detection and response', items: ['Cloud risk visibility', 'Vulnerability prioritization', 'DevSecOps alignment', 'Kubernetes and workload protection', 'Compliance support', 'Incident readiness'] },
+  { label: 'Search, Observability, and Security Data', title: 'Key services', copy: 'Elasticsearch · Search AI Platform · Elastic Observability · Elastic Security · Kibana · Vector search · SIEM and XDR · Logs, metrics, traces, and analytics', items: ['Enterprise search modernization', 'AI-ready retrieval architecture', 'Real-time observability', 'Security analytics and SIEM', 'Faster troubleshooting', 'Unified operational data'] },
+];
+const layers = [
+  { title: 'Cloud Advantage', copy: 'Funding, credits, migration support, and Google Cloud expertise.' },
+  { title: 'AI Advantage', copy: 'Gemini Enterprise, Claude, agents, MCP connectors, and production-grade GenAI.' },
+  { title: 'Security Advantage', copy: 'Wiz-powered cloud security and Zazmic cybersecurity delivery.' },
+  { title: 'Data Advantage', copy: 'Elastic-powered search, observability, analytics, and security data foundations.' },
+];
+const how = [['Assess', 'Zazmic experts identify the highest-value starting point.'], ['Fund', 'Check eligible credits, workshops, and partner programs.'], ['Build', 'Our team designs and implements the solution.'], ['Secure', 'We embed security, governance, and compliance.'], ['Scale', 'You move from pilot to production with measurable outcomes.']].map(([title, copy]) => ({ title, copy }));
+const why = [
+  { title: 'One partner for the full stack', copy: 'Cloud. AI. Data. Security. Engineering.' },
+  { title: 'Partner access with delivery depth', copy: 'We do not just introduce tools. We implement them.' },
+  { title: 'Built for production', copy: 'We design for users, workflows, compliance, and scale.' },
+  { title: 'Faster path to value', copy: 'Workshops, funded services, POCs, migration support, and hands-on delivery.' },
+];
+---
+<Base title="Strategic Partnerships — Zazmic">
+  <Hero eyebrow="For companies moving from pilot to production" headline="Strategic Partnerships That Move Businesses Forward" subhead="Zazmic connects your business with the platforms shaping the next era of cloud, AI, security, and data." ctas={[{ label: 'Explore Partnership Benefits', href: '/contact' }]} />
+  <Tabs heading="Our Strategic Partners" copy="You do not need another tool in your stack. You need the right ecosystem connected to the right workflows, delivered by the right team." tabs={partners} />
+  <CardGrid heading="One Delivery Team. Four Advantage Layers." cards={layers} cols={4} />
+  <CardGrid heading="How We Turn Partnerships Into Your Competitive Advantage" cards={how} />
+  <CardGrid heading="Why Businesses Choose Zazmic" cards={why} cols={4} />
+  <CTA headline="Build What's Next With Zazmic" copy="Start with a quick qualification call. Leave with a clear view of funding options, partner-fit, and the next best steps." label="Book a FREE Qualification Call" href="/contact" />
+</Base>

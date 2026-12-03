@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/blocks/Hero.astro';
+import CardGrid from '../../components/blocks/CardGrid.astro';
+// French landing page. The live page has an interactive 3-click roadmap generator that is not ported yet.
+---
+<Base title="Déployez des Agents IA sur mesure avec Zazmic">
+  <Hero headline="Déployez des Agents IA sur mesure avec Zazmic" subhead="Identifiez les cas d'usage IA à fort impact pour votre entreprise et générez votre feuille de route souveraine en 3 clics." ctas={[{ label: 'Parlons de votre entreprise', href: '/contact' }]} />
+  <CardGrid heading="Intégration fluide" copy="Nos équipes ont déjà développé plus de 25 connecteurs « plug-and-play » pour que vos Agents IA interagissent directement avec votre système d'information." cards={[{ title: 'Google Ecosystem', copy: '' }, { title: 'Market Standards', copy: '' }, { title: 'Exclusive Connectors', copy: '' }]} />
+</Base>
