@@ -2,12 +2,12 @@
 const { headline, copy, label, href } = Astro.props;
 ---
 <section class="section"><div class="shell">
-  <div class="panel relative w-full overflow-hidden p-8 md:p-14">
-    <div class="bends" aria-hidden="true"></div>
+  <div class="panel relative w-full overflow-hidden p-8 md:p-16" data-reveal-panel>
+    <div class="bends" data-bends aria-hidden="true"></div>
     <div class="relative flex flex-col items-start gap-6">
-      <h2 class="h2 max-w-[18ch]">{headline}</h2>
-      {copy && <p class="lead max-w-xl">{copy}</p>}
-      <a href={href} class="fbtn fbtn--solid">{label}</a>
+      <h2 class="h2 max-w-[18ch]" data-split>{headline}</h2>
+      {copy && <p class="lead max-w-xl" data-fade>{copy}</p>}
+      <a href={href} class="fbtn fbtn--solid">{label}<span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
     </div>
   </div>
 </div></section>

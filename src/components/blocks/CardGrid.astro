@@ -1,16 +1,32 @@
 ---
-const { heading, copy, cards = [], cols = 3 } = Astro.props;
+// variant: 'cards' (default) | 'rows' (numbered list rows, for services/paths)
+const { heading, copy, cards = [], cols = 3, variant = 'cards' } = Astro.props;
 const colClass = { 2: 'md:grid-cols-2', 3: 'md:grid-cols-2 lg:grid-cols-3', 4: 'md:grid-cols-2 lg:grid-cols-4' }[cols];
 ---
 <section class="section"><div class="shell gap-10">
   {(heading || copy) && <div class="flex flex-col gap-5">
-    {heading && <h2 class="h2 max-w-[20ch]">{heading}</h2>}
-    {copy && <p class="lead max-w-2xl">{copy}</p>}
+    {heading && <h2 class="h2 max-w-[20ch]" data-split>{heading}</h2>}
+    {copy && <p class="lead max-w-2xl" data-fade>{copy}</p>}
   </div>}
-  <div class:list={['grid w-full gap-4', colClass]}>
-    {cards.map(c => {
-      const Tag = c.href && c.href !== '#' ? 'a' : 'div';
-      return <Tag href={c.href} class="card gap-3"><h3 class="h5">{c.title}</h3>{c.copy && <p class="body">{c.copy}</p>}</Tag>;
-    })}
-  </div>
+  {variant === 'rows' ? (
+    <ul class="svc-list w-full">
+      {cards.map((c, i) => {
+        const link = c.href && c.href !== '#';
+        const Tag = link ? 'a' : 'div';
+        return <li data-card><Tag href={link ? c.href : undefined} class="svc-row">
+          <span class="h6 text-brand">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="h4">{c.title}</h3>
+          <p class="body">{c.copy}</p>
+          <span class="hidden text-ink/60 lg:block" aria-hidden="true">{link ? '↗' : ''}</span>
+        </Tag></li>;
+      })}
+    </ul>
+  ) : (
+    <div class:list={['grid w-full gap-4', colClass]}>
+      {cards.map(c => {
+        const Tag = c.href && c.href !== '#' ? 'a' : 'div';
+        return <Tag href={c.href} class="card gap-3" data-card><h3 class="h5">{c.title}</h3>{c.copy && <p class="body">{c.copy}</p>}</Tag>;
+      })}
+    </div>
+  )}
 </div></section>

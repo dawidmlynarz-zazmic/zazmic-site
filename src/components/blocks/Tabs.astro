@@ -5,8 +5,8 @@ const uid = 'tabs-' + Math.random().toString(36).slice(2, 8);
 ---
 <section class="section" data-tabs={uid}><div class="shell gap-8">
   {(heading || copy) && <div class="flex flex-col gap-5">
-    {heading && <h2 class="h2 max-w-[20ch]">{heading}</h2>}
-    {copy && <p class="lead max-w-2xl">{copy}</p>}
+    {heading && <h2 class="h2 max-w-[20ch]" data-split>{heading}</h2>}
+    {copy && <p class="lead max-w-2xl" data-fade>{copy}</p>}
   </div>}
   <div role="tablist" class="tabs w-full">
     {tabs.map((t, i) => <button role="tab" id={`${uid}-t${i}`} aria-controls={`${uid}-p${i}`} aria-selected={i === 0} class="tab-btn">{t.label}</button>)}

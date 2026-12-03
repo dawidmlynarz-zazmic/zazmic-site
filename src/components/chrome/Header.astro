@@ -1,25 +1,34 @@
 ---
 import { nav } from '../../content/site';
+import Logo from '../Logo.astro';
 ---
-<header class="site-header">
+<header class="site-header" data-site-header>
   <div class="site-header__bar">
-    <a href="/" class="font-heading text-2xl font-medium tracking-tight" aria-label="Zazmic, home">Zazmic</a>
+    <a href="/" class="brand-logo" aria-label="Zazmic, home"><Logo class="h-7 w-auto text-ink md:h-8" /></a>
     <nav class="hidden items-center gap-1 lg:flex" aria-label="Main">
       {nav.map(g => (
         <div class="nav-item">
-          <button class="nav-btn" aria-haspopup="true">{g.label}</button>
+          <button class="nav-btn" aria-haspopup="true">{g.label}<svg class="ml-1.5 h-3 w-3 opacity-60" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4.5 6 8.5l4-4"/></svg></button>
           <div class="nav-panel">{g.items.map(([l, h]) => <a href={h}>{l}</a>)}</div>
         </div>
       ))}
     </nav>
     <div class="flex items-center gap-3">
-      <a href="/contact" class="fbtn fbtn--solid fbtn--sm">Get in touch</a>
-      <details class="relative lg:hidden">
-        <summary class="fbtn fbtn--line fbtn--sm cursor-pointer list-none">Menu</summary>
-        <div class="menu-panel">
-          {nav.map(g => <div class="mb-4"><p class="eyebrow mb-2 text-muted">{g.label}</p>{g.items.map(([l, h]) => <a href={h} class="block py-1.5 text-sm text-ink/80 hover:text-ink">{l}</a>)}</div>)}
-        </div>
-      </details>
+      <a href="/contact" class="fbtn fbtn--solid fbtn--sm hidden sm:inline-flex">Get in touch <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+      <button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu-overlay" data-menu-btn><span></span><span></span></button>
     </div>
   </div>
 </header>
+<div class="menu-overlay" id="menu-overlay" data-menu>
+  <nav aria-label="Menu" class="grid gap-8 md:grid-cols-2 lg:grid-cols-5">
+    {nav.map(g => (
+      <div>
+        <p class="eyebrow mb-4 text-muted">{g.label}</p>
+        <ul class="flex flex-col gap-1">{g.items.map(([l, h]) => <li><a class="menu-big" href={h}><span>{l}</span></a></li>)}</ul>
+      </div>
+    ))}
+  </nav>
+  <div class="mt-10 flex flex-wrap items-center gap-6 border-t border-ink/10 pt-6">
+    <a href="/contact" class="fbtn fbtn--solid">Get in touch</a>
+  </div>
+</div>

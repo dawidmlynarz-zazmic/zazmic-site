@@ -3,14 +3,18 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/blocks/Hero.astro';
 import Metrics from '../components/blocks/Metrics.astro';
 import CardGrid from '../components/blocks/CardGrid.astro';
+import Statement from '../components/blocks/Statement.astro';
+import Marquee from '../components/blocks/Marquee.astro';
 import CTA from '../components/blocks/CTA.astro';
 import { home as p } from '../content/pages';
 ---
 <Base title={p.title}>
-  <Hero headline={p.hero.headline} subhead={p.hero.subhead} ctas={p.hero.ctas} />
+  <Hero tall eyebrow="Enterprise AI. Cloud. Engineering." headline={p.hero.headline} subhead={p.hero.subhead} ctas={p.hero.ctas} />
   <Metrics items={p.proof.map(x => [x.value, x.label])} />
+  <Marquee words={['AI Transformation', 'Gemini Enterprise', 'AI Agents', 'Data Engineering', 'Cloud Migration', 'Cybersecurity']} />
+  <Statement text="We do not add AI on top of the old model. We rebuild around it, from strategy to" accent="production." />
   <CardGrid {...p.results} cols={2} />
-  <CardGrid {...p.path} />
+  <CardGrid {...p.path} variant="rows" />
   <CardGrid {...p.industries} />
   <CTA {...p.cta} />
 </Base>

@@ -4,7 +4,7 @@ const { heading, copy, items = [], side = 'right' } = Astro.props;
 ---
 <section class="section"><div class="shell grid items-center gap-10 md:grid-cols-2 md:gap-16">
   <div class:list={['flex flex-col items-start gap-5', side === 'left' && 'md:order-2']}>
-    {heading && <h2 class="h2">{heading}</h2>}
+    {heading && <h2 class="h2" data-split>{heading}</h2>}
     {copy && <p class="lead">{copy}</p>}
     {items.length > 0 && <ul class="grid w-full">{items.map(x => <li class="rowline"><span class="dot"></span><span class="body text-ink">{x}</span></li>)}</ul>}
     <slot name="actions" />

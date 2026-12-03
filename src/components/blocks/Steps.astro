@@ -1,12 +1,17 @@
 ---
 const { heading, copy, steps = [] } = Astro.props; // steps: [title, copy]
 ---
-<section class="section"><div class="shell gap-10">
-  {(heading || copy) && <div class="flex flex-col gap-5">
-    {heading && <h2 class="h2 max-w-[20ch]">{heading}</h2>}
-    {copy && <p class="lead max-w-2xl">{copy}</p>}
-  </div>}
-  <ol class="grid w-full gap-x-10 md:grid-cols-3">
-    {steps.map(([t, c], i) => <li class="step"><span class="step__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><div class="flex flex-col gap-3"><h3 class="h4">{t}</h3><p class="body">{c}</p></div></li>)}
-  </ol>
-</div></section>
+<section class="method" data-method>
+  <div class="method__pin" data-method-pin>
+    <div class="method__inner">
+      <div class="method__intro flex flex-col gap-5">
+        {heading && <h2 class="h3" data-split>{heading}</h2>}
+        {copy && <p class="lead max-w-md" data-fade>{copy}</p>}
+      </div>
+      <ol class="method__track" data-method-track>
+        {steps.map(([t, c], i) => <li class="step" data-step><span class="step__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><div class="flex flex-col gap-3"><h3 class="h4">{t}</h3><p class="body">{c}</p></div></li>)}
+      </ol>
+    </div>
+    <div class="method__progress" aria-hidden="true"><i data-method-progress></i></div>
+  </div>
+</section>

@@ -3,10 +3,10 @@ const { heading, copy, items = [] } = Astro.props; // items: [value, label]
 ---
 <section class="section"><div class="shell gap-10">
   {(heading || copy) && <div class="flex flex-col gap-5">
-    {heading && <h2 class="h2 max-w-[20ch]">{heading}</h2>}
-    {copy && <p class="lead max-w-2xl">{copy}</p>}
+    {heading && <h2 class="h2 max-w-[20ch]" data-split>{heading}</h2>}
+    {copy && <p class="lead max-w-2xl" data-fade>{copy}</p>}
   </div>}
   <dl class="grid w-full gap-8 sm:grid-cols-2 lg:grid-cols-4">
-    {items.map(([value, label]) => <div class="proof-cell flex flex-col gap-2 pt-4"><dt class="h3 accent">{value}</dt><dd class="body-sm">{label}</dd></div>)}
+    {items.map(([value, label]) => <div class="proof-cell flex flex-col gap-2 pt-4" data-card><dt class="h3 accent" data-count>{value}</dt><dd class="body-sm">{label}</dd></div>)}
   </dl>
 </div></section>

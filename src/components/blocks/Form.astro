@@ -4,7 +4,7 @@ const { heading, copy, fields = [], submit = 'Submit', action = '#' } = Astro.pr
 ---
 <section class="section"><div class="shell gap-8">
   {(heading || copy) && <div class="flex flex-col gap-5">
-    {heading && <h2 class="h2">{heading}</h2>}
+    {heading && <h2 class="h2" data-split>{heading}</h2>}
     {copy && <p class="lead">{copy}</p>}
   </div>}
   <form method="post" action={action} class="grid w-full max-w-3xl gap-5">

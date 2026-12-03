@@ -5,10 +5,10 @@ const colClass = { 2: 'md:grid-cols-2', 3: 'md:grid-cols-2 lg:grid-cols-3' }[col
 const label = linkLabel.replace(/\s*[→>]+\s*$/, '');
 ---
 <section class="section"><div class="shell gap-10">
-  {heading && <h2 class="h2 max-w-[20ch]">{heading}</h2>}
+  {heading && <h2 class="h2 max-w-[20ch]" data-split>{heading}</h2>}
   <div class:list={['grid w-full gap-4', colClass]}>
     {items.map(i => (
-      <a href={i.href} class="card gap-3">
+      <a href={i.href} class="card gap-3" data-card>
         {i.meta && <p class="eyebrow text-muted">{i.meta}</p>}
         <h3 class="h5">{i.title}</h3>
         <p class="body flex-1">{i.copy}</p>

@@ -1,17 +1,19 @@
 ---
-const { eyebrow, headline, subhead, ctas = [] } = Astro.props;
+// tall: full-viewport home hero. Otherwise a compact page hero.
+const { eyebrow, headline, subhead, ctas = [], tall = false } = Astro.props;
 ---
-<section class="hero">
-  <div class="bends" aria-hidden="true"></div>
+<section class:list={['hero', tall && 'hero--tall']}>
+  <div class="bends" data-bends aria-hidden="true"></div>
   <div class="hero__fade" aria-hidden="true"></div>
-  <div class="section relative z-10 pb-16 pt-40 md:pb-24 md:pt-48">
+  <div class:list={['section relative z-10 flex', tall ? 'min-h-[100svh] items-end pb-12 pt-40 md:pb-16' : 'pb-16 pt-40 md:pb-24 md:pt-52']} data-hero-content>
     <div class="shell gap-6 md:gap-8">
-      {eyebrow && <p class="eyebrow hero-rise text-brand" style="--d:.05s">{eyebrow}</p>}
-      <h1 class="h1 hero-rise max-w-[18ch]" style="--d:.15s">{headline}</h1>
-      {subhead && <p class="lead hero-rise max-w-2xl" style="--d:.3s">{subhead}</p>}
-      {ctas.length > 0 && <div class="hero-rise flex flex-wrap gap-3" style="--d:.4s">
-        {ctas.map((c, i) => <a href={c.href} class:list={['fbtn', i === 0 ? 'fbtn--solid' : 'fbtn--line']}>{c.label}</a>)}
+      {eyebrow && <p class="eyebrow hero-rise text-brand" style="--d:.05s" data-scramble-hero>{eyebrow}</p>}
+      <h1 class:list={[tall ? 'display max-w-[14ch]' : 'h1 max-w-[18ch]']} data-split>{headline}</h1>
+      {subhead && <p class="lead hero-rise max-w-2xl" style="--d:.55s">{subhead}</p>}
+      {ctas.length > 0 && <div class="hero-rise flex flex-wrap gap-3" style="--d:.7s">
+        {ctas.map((c, i) => <a href={c.href} class:list={['fbtn', i === 0 ? 'fbtn--solid' : 'fbtn--line']}>{c.label}<span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>)}
       </div>}
+      {tall && <span class="scroll-cue hero-rise mt-6" style="--d:.9s" aria-hidden="true"></span>}
     </div>
   </div>
 </section>

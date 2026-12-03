@@ -11,12 +11,22 @@ const { title, description = 'Zazmic: enterprise AI, cloud and engineering.' } =
   <head>
     <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#0F0920" />
-    <title>{title}</title><meta name="description" content={description} />
+    <title>{title}</title>
+    <script is:inline>
+      (function () { var h = document.documentElement;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        h.classList.add('motion', 'is-booting');
+        setTimeout(function () { if (!window.__zzReady) h.classList.remove('motion', 'is-booting'); }, 4000); })();
+    </script><meta name="description" content={description} />
   </head>
-  <body class="min-h-screen">
+  <body class="min-h-screen" id="top">
+    <a href="#main" class="skip-link">Skip to content</a>
     <Banner /><Header />
     <main id="main"><slot /></main>
     <Footer />
     <CookieBanner />
+    <div class="curtain" aria-hidden="true"></div>
+    <a href="#top" class="to-top" data-to-top aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+    <script>import '../scripts/motion.ts';</script>
   </body>
 </html>

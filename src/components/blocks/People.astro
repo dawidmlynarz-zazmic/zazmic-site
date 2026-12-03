@@ -4,12 +4,12 @@ const { heading, copy, people = [] } = Astro.props;
 ---
 <section class="section"><div class="shell gap-10">
   {(heading || copy) && <div class="flex flex-col gap-5">
-    {heading && <h2 class="h2 max-w-[20ch]">{heading}</h2>}
-    {copy && <p class="lead max-w-2xl">{copy}</p>}
+    {heading && <h2 class="h2 max-w-[20ch]" data-split>{heading}</h2>}
+    {copy && <p class="lead max-w-2xl" data-fade>{copy}</p>}
   </div>}
   <ul class="grid w-full gap-4 sm:grid-cols-2 lg:grid-cols-4">
     {people.map(p => (
-      <li class="card">
+      <li class="card" data-card>
         {p.photo ? <img src={p.photo} alt={p.name} class="mb-5 h-24 w-24 object-cover" /> : <div class="mb-5 flex h-24 w-24 items-center justify-center bg-ink/5 font-heading text-2xl text-muted" aria-hidden="true">{p.name.split(' ').map(w => w[0]).join('')}</div>}
         <h3 class="h5">{p.name}</h3>
         <p class="eyebrow mt-2 text-brand">{p.role}</p>

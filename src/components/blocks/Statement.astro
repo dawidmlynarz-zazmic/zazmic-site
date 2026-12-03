@@ -1,0 +1,7 @@
+---
+// Large statement that lights up word by word as you scroll. accent: trailing phrase in brand red.
+const { text, accent } = Astro.props;
+---
+<section class="section statement"><div class="shell">
+  <h2 class="h2 max-w-[24ch]" data-statement>{text} {accent && <span class="accent">{accent}</span>}</h2>
+</div></section>
