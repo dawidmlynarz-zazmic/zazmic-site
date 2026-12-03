@@ -1,0 +1,8 @@
+---
+const { headline, copy, label, href } = Astro.props;
+---
+<section class="mx-auto max-w-6xl px-6 py-16"><div class="rounded-3xl bg-surface p-10 md:p-16">
+  <h2 class="max-w-2xl text-3xl md:text-5xl">{headline}</h2>
+  {copy && <p class="mt-4 max-w-xl text-muted">{copy}</p>}
+  <a href={href} class="mt-8 inline-block rounded-full bg-brand px-6 py-3 font-medium text-brand-fg">{label}</a>
+</div></section>
