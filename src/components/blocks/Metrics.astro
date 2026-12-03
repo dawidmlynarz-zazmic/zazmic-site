@@ -1,0 +1,10 @@
+---
+const { heading, copy, items = [] } = Astro.props; // items: [value, label]
+---
+<section class="mx-auto max-w-6xl px-6 py-16">
+  {heading && <h2 class="max-w-3xl text-3xl md:text-4xl">{heading}</h2>}
+  {copy && <p class="mt-4 max-w-2xl text-muted">{copy}</p>}
+  <dl class:list={['grid gap-8 sm:grid-cols-2 lg:grid-cols-4', heading && 'mt-10']}>
+    {items.map(([value, label]) => <div class="border-t border-line pt-4"><dt class="font-heading text-5xl text-brand">{value}</dt><dd class="mt-2 text-muted">{label}</dd></div>)}
+  </dl>
+</section>

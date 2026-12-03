@@ -1,0 +1,10 @@
+---
+const { heading, copy, steps = [] } = Astro.props; // steps: [title, copy]
+---
+<section class="mx-auto max-w-6xl px-6 py-16">
+  {heading && <h2 class="max-w-3xl text-3xl md:text-4xl">{heading}</h2>}
+  {copy && <p class="mt-4 max-w-2xl text-muted">{copy}</p>}
+  <ol class="mt-10 grid gap-4 md:grid-cols-3">
+    {steps.map(([t, c], i) => <li class="rounded-2xl border border-line bg-surface p-6"><p class="text-sm text-brand">Phase {i + 1}</p><h3 class="mt-1 text-xl">{t}</h3><p class="mt-2 text-muted">{c}</p></li>)}
+  </ol>
+</section>

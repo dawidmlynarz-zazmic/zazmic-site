@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/blocks/Hero.astro';
+import List from '../../components/blocks/List.astro';
+import CardGrid from '../../components/blocks/CardGrid.astro';
+import CTA from '../../components/blocks/CTA.astro';
+import { healthcare as p } from '../../content/pages';
+---
+<Base title={p.title}>
+  <Hero {...p.hero} />
+  <CardGrid {...p.impact} cols={2} />
+  <CardGrid {...p.foundation} />
+  <List {...p.connect} />
+  <List {...p.trust} />
+  <CardGrid {...p.useCases} />
+  <List {...p.why} />
+  <CTA {...p.cta} />
+</Base>

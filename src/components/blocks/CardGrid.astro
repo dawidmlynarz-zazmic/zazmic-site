@@ -1,9 +1,14 @@
 ---
-const { heading, cards = [] } = Astro.props;
+const { heading, copy, cards = [], cols = 3 } = Astro.props;
+const colClass = { 2: 'md:grid-cols-2', 3: 'md:grid-cols-3', 4: 'md:grid-cols-4' }[cols];
 ---
 <section class="mx-auto max-w-6xl px-6 py-16">
-  {heading && <h2 class="mb-10 text-3xl md:text-4xl">{heading}</h2>}
-  <div class="grid gap-4 md:grid-cols-3">
-    {cards.map(c => <a href={c.href} class="rounded-2xl border border-line bg-surface p-6 transition hover:bg-surface-2"><h3 class="text-xl">{c.title}</h3><p class="mt-2 text-muted">{c.copy}</p></a>)}
+  {heading && <h2 class="max-w-3xl text-3xl md:text-4xl">{heading}</h2>}
+  {copy && <p class="mt-4 max-w-2xl text-muted">{copy}</p>}
+  <div class:list={['grid gap-4', colClass, heading && 'mt-10']}>
+    {cards.map(c => {
+      const Tag = c.href && c.href !== '#' ? 'a' : 'div';
+      return <Tag href={c.href} class="rounded-2xl border border-line bg-surface p-6 transition hover:bg-surface-2"><h3 class="text-xl">{c.title}</h3>{c.copy && <p class="mt-2 text-muted">{c.copy}</p>}</Tag>;
+    })}
   </div>
 </section>

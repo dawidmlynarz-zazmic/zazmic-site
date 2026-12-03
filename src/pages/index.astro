@@ -1,11 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/blocks/Hero.astro';
+import Metrics from '../components/blocks/Metrics.astro';
 import CardGrid from '../components/blocks/CardGrid.astro';
 import CTA from '../components/blocks/CTA.astro';
+import { home as p } from '../content/pages';
 ---
-<Base title="Zazmic | Enterprise AI and cloud">
-  <Hero eyebrow="Placeholder copy" headline="Replace with extracted zazmic.ai homepage copy" subhead="Content extraction comes next; this page only proves the dark-first block stack." ctas={[{label:'Talk to us',href:'/contact'},{label:'Case studies',href:'/case-studies'}]} />
-  <CardGrid heading="Solutions" cards={[{title:'AI transformation',copy:'Placeholder',href:'/solutions/ai-transformation'},{title:'Placeholder',copy:'Placeholder',href:'#'},{title:'Placeholder',copy:'Placeholder',href:'#'}]} />
-  <CTA headline="Placeholder call to action" copy="Placeholder" label="Contact" href="/contact" />
+<Base title={p.title}>
+  <Hero headline={p.hero.headline} subhead={p.hero.subhead} ctas={p.hero.ctas} />
+  <Metrics items={p.proof.map(x => [x.value, x.label])} />
+  <CardGrid {...p.results} cols={2} />
+  <CardGrid {...p.path} />
+  <CardGrid {...p.industries} />
+  <CTA {...p.cta} />
 </Base>

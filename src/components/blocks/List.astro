@@ -1,0 +1,10 @@
+---
+const { heading, copy, items = [] } = Astro.props;
+---
+<section class="mx-auto max-w-6xl px-6 py-16">
+  {heading && <h2 class="max-w-3xl text-3xl md:text-4xl">{heading}</h2>}
+  {copy && <p class="mt-4 max-w-2xl text-muted">{copy}</p>}
+  <ul class="mt-8 grid max-w-4xl gap-3">
+    {items.map(i => <li class="flex gap-3 border-t border-line pt-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand"></span><span>{i}</span></li>)}
+  </ul>
+</section>
