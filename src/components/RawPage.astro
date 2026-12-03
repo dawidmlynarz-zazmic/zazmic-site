@@ -1,0 +1,24 @@
+---
+import Hero from './blocks/Hero.astro';
+import CardGrid from './blocks/CardGrid.astro';
+import Metrics from './blocks/Metrics.astro';
+import List from './blocks/List.astro';
+import CTA from './blocks/CTA.astro';
+const { page } = Astro.props;
+const last = page.sections.length - 1;
+const isCtaOnly = (s, i) => i === last && s.cta && !s.cards.length && !s.items.length && !s.stats.length && s.heading;
+---
+<Hero eyebrow={undefined} headline={page.headline} subhead={page.subhead} ctas={page.cta ? [page.cta] : []} />
+{page.sections.map((s, i) => isCtaOnly(s, i) ? (
+  <CTA headline={s.heading} copy={s.copy.join(' ')} label={s.cta.label} href={s.cta.href} />
+) : (
+  <>
+    {s.stats.length > 0 && <Metrics heading={s.heading} copy={s.copy.join(' ')} items={s.stats.map(([v, l]) => [v, l])} />}
+    {s.stats.length === 0 && s.cards.length > 0 && <CardGrid heading={s.heading} copy={s.copy.join(' ')} cards={s.cards} cols={s.cards.length % 2 === 0 && s.cards.length !== 6 ? 2 : 3} />}
+    {s.stats.length === 0 && s.cards.length === 0 && (s.items.length > 0 || s.heading || s.copy.length > 0) && <List heading={s.heading} copy={s.copy.join(' ')} items={s.items} />}
+    {s.cta && (
+      <div class="mx-auto max-w-6xl px-6 pb-8"><a href={s.cta.href} class="inline-block rounded-full bg-brand px-6 py-3 font-medium text-brand-fg">{s.cta.label}</a></div>
+    )}
+  </>
+))}
+{page.sections.length === 0 && <CTA headline="Talk to an AI expert" copy="This page is a stub on the live site; the final content is still to be written." label="Talk to AI Expert" href="/contact" />}

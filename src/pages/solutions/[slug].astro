@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import RawPage from '../../components/RawPage.astro';
+import { pages } from '../../lib/parseRaw';
+export function getStaticPaths() {
+  return pages.filter(p => p.path.startsWith('/solutions/')).map(p => ({ params: { slug: p.path.split('/').pop() }, props: { page: p } }));
+}
+const { page } = Astro.props;
+---
+<Base title={page.title}><RawPage page={page} /></Base>
