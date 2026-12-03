@@ -1,0 +1,18 @@
+---
+// items: [{ title, copy, href, meta? }]. Used for related case studies and, later, content-collection listings.
+const { heading, items = [], cols = 3, linkLabel = 'Read case study →' } = Astro.props;
+const colClass = { 2: 'md:grid-cols-2', 3: 'md:grid-cols-3' }[cols];
+---
+<section class="mx-auto max-w-6xl px-6 py-16">
+  {heading && <h2 class="text-3xl md:text-4xl">{heading}</h2>}
+  <div class:list={['grid gap-4', colClass, heading && 'mt-10']}>
+    {items.map(i => (
+      <a href={i.href} class="flex flex-col rounded-2xl border border-line bg-surface p-6 transition hover:bg-surface-2">
+        {i.meta && <p class="text-xs uppercase tracking-widest text-muted">{i.meta}</p>}
+        <h3 class="mt-2 text-xl">{i.title}</h3>
+        <p class="mt-2 flex-1 text-muted">{i.copy}</p>
+        <span class="mt-4 text-sm text-brand">{linkLabel}</span>
+      </a>
+    ))}
+  </div>
+</section>

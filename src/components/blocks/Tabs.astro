@@ -1,0 +1,30 @@
+---
+// tabs: [{ label, title?, copy, items?: string[] }]. All panels are in the HTML; JS only toggles visibility.
+const { heading, copy, tabs = [] } = Astro.props;
+const uid = 'tabs-' + Math.random().toString(36).slice(2, 8);
+---
+<section class="mx-auto max-w-6xl px-6 py-16" data-tabs={uid}>
+  {heading && <h2 class="max-w-3xl text-3xl md:text-4xl">{heading}</h2>}
+  {copy && <p class="mt-4 max-w-2xl text-muted">{copy}</p>}
+  <div role="tablist" class="mt-8 flex flex-wrap gap-2">
+    {tabs.map((t, i) => <button role="tab" id={`${uid}-t${i}`} aria-controls={`${uid}-p${i}`} aria-selected={i === 0} class="rounded-full border border-line px-4 py-2 text-sm aria-selected:border-brand aria-selected:bg-brand aria-selected:text-brand-fg">{t.label}</button>)}
+  </div>
+  {tabs.map((t, i) => (
+    <div role="tabpanel" id={`${uid}-p${i}`} aria-labelledby={`${uid}-t${i}`} class="mt-6 rounded-2xl border border-line bg-surface p-8" hidden={i !== 0} data-panel>
+      {t.title && <h3 class="text-2xl">{t.title}</h3>}
+      {t.copy && <p class="mt-3 max-w-2xl text-muted">{t.copy}</p>}
+      {t.items && <ul class="mt-4 grid gap-2">{t.items.map(x => <li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand"></span>{x}</li>)}</ul>}
+    </div>
+  ))}
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach(root => {
+    const tabs = [...root.querySelectorAll<HTMLElement>('[role=tab]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+    const select = (n: number) => { tabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === n))); panels.forEach((p, i) => (p.hidden = i !== n)); };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { select((i + 1) % tabs.length); tabs[(i + 1) % tabs.length].focus(); } if (e.key === 'ArrowLeft') { select((i - 1 + tabs.length) % tabs.length); tabs[(i - 1 + tabs.length) % tabs.length].focus(); } });
+    });
+  });
+</script>

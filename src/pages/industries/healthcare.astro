@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Hero from '../../components/blocks/Hero.astro';
 import List from '../../components/blocks/List.astro';
 import CardGrid from '../../components/blocks/CardGrid.astro';
+import Split from '../../components/blocks/Split.astro';
 import CTA from '../../components/blocks/CTA.astro';
 import { healthcare as p } from '../../content/pages';
 ---
@@ -13,6 +14,6 @@ import { healthcare as p } from '../../content/pages';
   <List {...p.connect} />
   <List {...p.trust} />
   <CardGrid {...p.useCases} />
-  <List {...p.why} />
+  <Split heading={p.why.heading} items={p.why.items} side="left"><p class="font-heading text-3xl">One partner across AI, cloud, security, data, and engineering.</p></Split>
   <CTA {...p.cta} />
 </Base>

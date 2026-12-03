@@ -3,6 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import Hero from '../../../components/blocks/Hero.astro';
 import List from '../../../components/blocks/List.astro';
 import CardGrid from '../../../components/blocks/CardGrid.astro';
+import Collection from '../../../components/blocks/Collection.astro';
 import CTA from '../../../components/blocks/CTA.astro';
 import { jtv as p } from '../../../content/pages';
 ---
@@ -18,5 +19,6 @@ import { jtv as p } from '../../../content/pages';
     : <List heading={s.heading} items={s.items} />)}
   <CardGrid heading="Outcomes" copy={p.outcomesIntro} cards={p.outcomes.map(([title, copy]) => ({ title, copy }))} />
   <section class="mx-auto max-w-6xl px-6 py-12"><h2 class="text-3xl">Conclusion</h2><p class="mt-4 max-w-3xl text-muted">{p.conclusion}</p></section>
+  <Collection heading="Related Case Studies" items={p.related} />
   <CTA {...p.cta} />
 </Base>

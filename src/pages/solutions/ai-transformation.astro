@@ -5,6 +5,7 @@ import List from '../../components/blocks/List.astro';
 import Steps from '../../components/blocks/Steps.astro';
 import CardGrid from '../../components/blocks/CardGrid.astro';
 import Metrics from '../../components/blocks/Metrics.astro';
+import Tabs from '../../components/blocks/Tabs.astro';
 import CTA from '../../components/blocks/CTA.astro';
 import { aiTransformation as p } from '../../content/pages';
 ---
@@ -12,7 +13,7 @@ import { aiTransformation as p } from '../../content/pages';
   <Hero {...p.hero} />
   <List {...p.intro} />
   <Steps {...p.steps} />
-  <CardGrid {...p.journey} cols={2} />
+  <Tabs heading={p.journey.heading} copy={p.journey.copy} tabs={p.journey.cards.map(c => ({ label: c.title, items: c.copy.split(' · ') }))} />
   <CardGrid {...p.blocks} />
   <List {...p.productivity} />
   <Metrics {...p.metrics} />

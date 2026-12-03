@@ -1,0 +1,11 @@
+---
+import { nav, contact, legal } from '../../content/site';
+---
+<footer class="mt-24 border-t border-line">
+  <div class="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-6">
+    {nav.filter(g => g.label !== 'Insights').map(g => <div><p class="text-sm text-muted">{g.label}</p><ul class="mt-3 grid gap-2 text-sm">{g.items.map(([l, h]) => <li><a href={h} class="hover:text-brand">{l}</a></li>)}</ul></div>)}
+    <div><p class="text-sm text-muted">Insights</p><ul class="mt-3 grid gap-2 text-sm">{nav.find(g => g.label === 'Insights').items.map(([l, h]) => <li><a href={h} class="hover:text-brand">{l}</a></li>)}</ul></div>
+    <div class="text-sm"><p class="text-muted">Contacts</p><address class="mt-3 grid gap-2 not-italic"><span>{contact.address}</span><a href={`tel:${contact.phone}`}>{contact.phone}</a><a href={`mailto:${contact.email}`}>{contact.email}</a></address></div>
+  </div>
+  <div class="border-t border-line px-6 py-6 text-sm text-muted"><div class="mx-auto flex max-w-6xl flex-wrap justify-between gap-4"><p>Copyright 2012–2026 Zazmic Inc. All Rights Reserved.</p><p class="flex gap-4">{legal.map(([l, h]) => <a href={h}>{l}</a>)}</p></div></div>
+</footer>

@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+import Banner from '../components/chrome/Banner.astro';
+import Header from '../components/chrome/Header.astro';
+import Footer from '../components/chrome/Footer.astro';
 const { title, description = 'Zazmic: enterprise AI, cloud and engineering.' } = Astro.props;
 ---
 <!doctype html>
@@ -9,11 +12,8 @@ const { title, description = 'Zazmic: enterprise AI, cloud and engineering.' } =
     <title>{title}</title><meta name="description" content={description} />
   </head>
   <body class="min-h-screen bg-bg text-fg antialiased">
-    <header class="border-b border-line"><nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-      <a href="/" class="font-heading text-xl">Zazmic</a>
-      <div class="flex gap-6 text-sm text-muted"><a href="/solutions">Solutions</a><a href="/industries">Industries</a><a href="/case-studies">Case studies</a><a href="/contact">Contact</a></div>
-    </nav></header>
+    <Banner /><Header />
     <slot />
-    <footer class="mt-24 border-t border-line px-6 py-10 text-sm text-muted"><div class="mx-auto max-w-6xl">© Zazmic</div></footer>
+    <Footer />
   </body>
 </html>
